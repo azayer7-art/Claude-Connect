@@ -11,9 +11,8 @@ Read trader/STRATEGY.md first. State as of this note:
   session ("Weekly IBKR buy draft (SPYM/VXUS)") drafts buys whenever cash covers a share.
 - Live trading limits: buy SPYM/VXUS with new cash; sell only by rule (drift >10 pts
   from target), never because of a down day; no single stocks, options or crypto.
-- Day trading stays PAPER ONLY until `python3 tools/paper_trader.py summary` says
-  PASSES (30+ trades, positive net profit per trade after fees, beats holding SPYM).
-  Then live with $5 max loss per trade, $20 per day.
-- Scheduled task "Paper day-trading test (no live orders)" fires hourly 9:33-15:33 ET
-  on weekdays into the ORIGINAL session; move or recreate it if this session replaces it.
+- Day trading: STOPPED 2026-11-30 by owner decision. Paper result: 2 trades, -$2.34/trade
+  after fees, -4.69% vs SPYM -0.07%; with ~$95 the fees outweigh any likely edge.
+  Do not restart it or trade live intraday. Paper files kept for the record.
+- The hourly paper scheduled task is disabled. Focus: monthly deposits into SPYM/VXUS 70/30.
 - Never commit personal data (the repo is public).
