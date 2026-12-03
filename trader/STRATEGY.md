@@ -21,11 +21,27 @@ intraday (+37%). Day trading flattens every close and gives that up; the ORB
 backtest showed no edge, and IBKR's ~$0.35 minimum per order costs ~0.9% per
 round trip on a $75 position. Holding pays one commission.
 
-Rules: hold; add money when deposited (whole shares of SPYM); no stops, no day
-trading with real money. Day trading continues on PAPER only (hourly check-in),
-as a test: it goes live only if 30+ paper trades show a clearly positive average
-R after fees. Live orders are drafted as IBKR instructions; the
+Rules: hold; add money when deposited; no stops, no day trading with real money.
+The paper day-trading test was stopped on 2026-11-30 (2 trades, -$2.34/trade after
+fees, -4.69% vs SPYM -0.07%); do not restart it. Live orders are drafted as IBKR instructions; the
 user submits them.
+
+## High-risk slice: 10% bitcoin ETF (from 2026-12-03, owner's choice)
+
+The account is split 90% core (SPYM/VXUS 70/30, rules above) and 10% bitcoin,
+held as IBIT (iShares Bitcoin Trust, NASDAQ, contract 677037673, 0.25% fee).
+This is a bet on bitcoin's price, not a strategy with an edge: it can fall 50-80%.
+
+1. Funded only from deposits: 10% of each deposit is set aside for IBIT, 90%
+   goes to the core. Never sell SPYM/VXUS to buy bitcoin.
+2. Buy whole IBIT shares when the set-aside cash covers one; one order at a time.
+3. Buy and hold. No trading in and out, no stops, no leverage, no options, no
+   other coins, no crypto exchanges.
+4. Cap: if IBIT grows above 20% of the account, sell the excess into the core.
+   If it crashes, do nothing extra (no buying the dip beyond the normal 10%).
+5. Review once a year against holding SPYM. If the owner loses interest, sell it
+   all into the core.
+6. Log every IBIT order in trader/live/log.csv like the core trades.
 
 ## How any strategy is judged (applies to every bot, idea, ad or reel)
 
