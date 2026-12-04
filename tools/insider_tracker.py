@@ -212,7 +212,26 @@ def scan(days=5):
     find_clusters(buys)
 
 
+ENTITY = re.compile(r"\b(L\.?P\.?|LLC|L\.L\.C|FUND|CAPITAL|PARTNERS|ADVISORS|HOLDINGS|INC|LTD|TRUST|"
+                    r"MANAGEMENT|GROUP|CORP|INVESTMENTS?|VENTURES|FOUNDATION)\b", re.I)
+
+
+def people_only(buys):
+    """Keep individuals, one vote per filing: a fund family filing jointly for its
+    GP, adviser and several funds (or two partners) is one buyer, not five."""
+    out, used = [], set()
+    for b in buys:
+        if ENTITY.search(b["owner"]):
+            continue
+        if (b["accession"], b["tx_date"], b["price"]) in used and b["accession"]:
+            continue
+        used.add((b["accession"], b["tx_date"], b["price"]))
+        out.append(b)
+    return out
+
+
 def find_clusters(buys):
+    buys = people_only(buys)
     sigs = read_csv(SIGNALS)
     last = {}
     for s in sigs:
