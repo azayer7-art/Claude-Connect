@@ -2,7 +2,7 @@
 
 Paper only. Entry = delayed quote when the weekly scan found the cluster. Returns are after an assumed 0.7% round-trip fee; SPYM over the same dates is the benchmark. Win rate is not used.
 
-Signals so far: 5
+Signals so far: 6
 
 | horizon | signals measured | avg return after fee | avg SPYM | avg excess | worst |
 | --- | --- | --- | --- | --- | --- |
