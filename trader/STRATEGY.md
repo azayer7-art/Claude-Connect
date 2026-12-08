@@ -26,22 +26,32 @@ The paper day-trading test was stopped on 2026-11-30 (2 trades, -$2.34/trade aft
 fees, -4.69% vs SPYM -0.07%); do not restart it. Live orders are drafted as IBKR instructions; the
 user submits them.
 
-## High-risk slice: 10% bitcoin ETF (from 2026-12-03, owner's choice)
+## High-risk slice: 10% total, bitcoin first, single stocks later (owner's choice)
 
-The account is split 90% core (SPYM/VXUS 70/30, rules above) and 10% bitcoin,
-held as IBIT (iShares Bitcoin Trust, NASDAQ, contract 677037673, 0.25% fee).
-This is a bet on bitcoin's price, not a strategy with an edge: it can fall 50-80%.
+The account is split 90% core (SPYM/VXUS 70/30, rules above) and 10% high-risk.
+The 10% is ONE shared budget for crypto and single stocks combined, never 10% each.
+These are bets, not strategies with an edge: they can fall 50-80%.
 
-1. Funded only from deposits: 10% of each deposit is set aside for IBIT, 90%
-   goes to the core. Never sell SPYM/VXUS to buy bitcoin.
-2. Buy whole IBIT shares when the set-aside cash covers one; one order at a time.
-3. Buy and hold. No trading in and out, no stops, no leverage, no options, no
-   other coins, no crypto exchanges.
-4. Cap: if IBIT grows above 20% of the account, sell the excess into the core.
-   If it crashes, do nothing extra (no buying the dip beyond the normal 10%).
-5. Review once a year against holding SPYM. If the owner loses interest, sell it
-   all into the core.
-6. Log every IBIT order in trader/live/log.csv like the core trades.
+Stage 1 (account under $5,000): bitcoin only, held as IBIT (iShares Bitcoin Trust,
+NASDAQ, contract 677037673, 0.25% fee).
+Stage 2 (account $5,000 or more): single US-listed stocks allowed inside the same
+10%, alongside IBIT.
+
+1. Funded only from deposits: 10% of each deposit is set aside for the slice, 90%
+   goes to the core. Never sell SPYM/VXUS to fund the slice.
+2. Whole shares, one order at a time, bought when the set-aside cash covers one.
+3. Single stocks (stage 2 only): each at most 3% of the account. Before buying,
+   write in trader/live/theses.md why, what would prove it wrong, and the review
+   date. Hold for months to years. No penny stocks (under $5), no recent IPOs
+   (listed under 1 year), no leveraged or inverse funds.
+4. Always banned: trading in and out, day trading, shorting, margin, options,
+   leverage, other coins, crypto exchanges or wallets.
+5. Cap: if the slice grows above 15% of the account, sell the excess into the
+   core. If it crashes, do nothing extra (no buying the dip beyond the normal 10%).
+6. Review once a year against holding SPYM over the same period. If the slice is
+   behind SPYM after 2 years, or the owner loses interest, sell it into the core.
+   The limit may rise to 15% only after 2+ years of beating SPYM.
+7. Log every order in trader/live/log.csv like the core trades.
 
 ## How any strategy is judged (applies to every bot, idea, ad or reel)
 
