@@ -164,7 +164,7 @@ def quote(sym):
     return float(m.group(1).replace(",", "")) if m else None
 
 
-def business_days(n):
+def business_days(n):  # look back far enough to catch late SEC indexes
     d = dt.date.today()
     out = []
     while len(out) < n:
@@ -187,7 +187,7 @@ def scan(days=5):
         idx = get(f"https://www.sec.gov/Archives/edgar/daily-index/{day.year}/QTR{q}/form.{key}.idx", ua)
         if idx is None:
             print(f"{day}: no index (holiday or not yet posted)")
-            if day < dt.date.today() - dt.timedelta(days=3):
+            if day < dt.date.today() - dt.timedelta(days=10):  # SEC sometimes posts days late
                 done.add(key)
             continue
         files = sorted({ln.split()[-1] for ln in idx.splitlines()
