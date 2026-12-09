@@ -5,7 +5,11 @@ Two variants run side by side, each with its own $10:
   A  all-in on the leveraged ETF (list below) up the most today
   B  all-in on the biggest % gainer among US-listed stocks priced $1-10
      (Yahoo day_gainers + small_cap_gainers screens, NYSE/Nasdaq/NYSE American
-     only, at least 500k shares traded today)
+     only, at least 500k shares traded today), only when the time machine gives
+     it a 45%+ chance of +15% before -8% and the news shows no red flags
+  C  the reel "holy grail": TQQQ on 5-minute bars. Buy all-in when a bar closes
+     above both VWAP and the 9-bar EMA (fresh cross); sell when a bar closes
+     below the EMA9, or at 15:55. Several round trips a day are allowed.
 
 Paper only. No broker, no real money, no IBKR orders.
 
@@ -16,9 +20,9 @@ Each trading day (run once, after about 10:00 New York):
   - fees as IBKR Tiered charges fractional orders: $0.0035/share, min $0.35,
     capped at 1% of the order value (so about 1% each way at this size)
 
-Usage:  python3 tools/challenge.py run [A|B|AB]     # trade today until 15:58
-        python3 tools/challenge.py status [A|B|AB]  # one line each
-Files:  trader/challenge/<A|B>/state.json, trades.csv, events.log
+Usage:  python3 tools/challenge.py run [A|B|C|ABC]     # trade today until 15:58
+        python3 tools/challenge.py status [A|B|C|ABC]  # one line each
+Files:  trader/challenge/<A|B|C>/state.json, trades.csv, events.log
 """
 import csv
 import datetime as dt
@@ -247,6 +251,9 @@ def run():
     if not market_open_today():
         log("Market closed today.")
         return
+    if V == "C":
+        run_c(st)
+        return
     t = now()
     today = t.date().isoformat()
     if st["pos"] is None and st["last_day"] != today and (t.hour, t.minute) < FLAT_AT:
@@ -313,19 +320,101 @@ def status():
     return line
 
 
+C_SYMBOL = "TQQQ"
+C_FIRST_ENTRY = (9, 45)   # skip the first 15 minutes (VWAP needs a few bars)
+C_LAST_ENTRY = (15, 30)
+
+
+def bars_5m(sym):
+    """Completed 5-minute bars today: list of (start_epoch, high, low, close, volume)."""
+    sys.path.insert(0, os.path.dirname(ALERTS))
+    import alerts  # noqa: E402
+    try:
+        code, raw = alerts._get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=5m")
+        r = json.loads(raw)["chart"]["result"][0]
+        q = r["indicators"]["quote"][0]
+    except Exception:  # noqa: BLE001
+        return []
+    cutoff = time.time() - 300
+    out = []
+    for i, ts in enumerate(r.get("timestamp") or []):
+        c, h, l, v = q["close"][i], q["high"][i], q["low"][i], q["volume"][i]
+        if ts <= cutoff and None not in (c, h, l) and v:
+            out.append((ts, h, l, c, v))
+    return out
+
+
+def signals(bars):
+    """Per bar: (close, vwap, ema9)."""
+    pv = vol = 0.0
+    ema = None
+    out = []
+    for _, h, l, c, v in bars:
+        pv += (h + l + c) / 3 * v
+        vol += v
+        ema = c if ema is None else ema + (c - ema) * 2 / 10
+        out.append((c, pv / vol, ema))
+    return out
+
+
+def run_c(st):
+    today = now().date().isoformat()
+    last_seen = None
+    while True:
+        t = now()
+        if (t.hour, t.minute) >= END_AT:
+            break
+        bars = bars_5m(C_SYMBOL)
+        if bars and bars[-1][0] != last_seen and len(bars) >= 3:
+            last_seen = bars[-1][0]
+            sig = signals(bars)
+            (c0, w0, e0), (c1, w1, e1) = sig[-2], sig[-1]
+            above_now, above_before = c1 > w1 and c1 > e1, c0 > w0 and c0 > e0
+            if st["pos"] is None and above_now and not above_before \
+                    and C_FIRST_ENTRY <= (t.hour, t.minute) < C_LAST_ENTRY:
+                px, _ = quote(C_SYMBOL)
+                px = px or c1
+                shares = round((st["cash"] / (px * 1.01)) - 0.00005, 4)
+                f_in = fee(shares, px)
+                cost = shares * px + f_in
+                st["pos"] = {"sym": C_SYMBOL, "shares": shares, "entry": px, "fee_in": f_in,
+                             "cost": cost, "stop": 0, "target": 1e9}
+                st["cash"] = round(st["cash"] - cost, 4)
+                st["last_day"] = today
+                log(f"BUY {shares:.4f} {C_SYMBOL} @ {px:.2f} (bar closed {c1:.2f} above VWAP {w1:.2f} "
+                    f"and EMA9 {e1:.2f})")
+                save(st)
+                git_sync(f"buy {C_SYMBOL}")
+            elif st["pos"] is not None and c1 < e1:
+                px, _ = quote(C_SYMBOL)
+                record(st, px or c1, f"bar closed {c1:.2f} below EMA9 {e1:.2f}")
+                save(st)
+                git_sync("sell")
+                if st["busted"]:
+                    break
+        if st["pos"] is not None and (t.hour, t.minute) >= FLAT_AT:
+            px, _ = quote(C_SYMBOL)
+            if px:
+                record(st, px, "end of day")
+                save(st)
+                git_sync("sell")
+        time.sleep(30)
+    status()
+
+
 def run_both():
-    """Run A and B side by side, each in its own process."""
+    """Run A, B and C side by side, each in its own process."""
     # separate processes keep V and state apart cleanly
     ps = [subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), "run", v], cwd=ROOT)
-          for v in ("A", "B")]
+          for v in ("A", "B", "C")]
     for p in ps:
         p.wait()
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
-    which = (sys.argv[2] if len(sys.argv) > 2 else "AB").upper()
-    if cmd == "run" and which == "AB":
+    which = (sys.argv[2] if len(sys.argv) > 2 else "ABC").upper()
+    if cmd == "run" and which == "ABC":
         run_both()
     elif cmd in ("run", "status"):
         for v in which:
