@@ -163,6 +163,82 @@ def cheap_gainers():
     return sorted(out.values(), reverse=True)
 
 
+MIN_P_TARGET = 0.30       # B enters only if P(target before stop) >= 30%
+B_SCAN_EVERY = 15 * 60    # B re-scans every 15 minutes...
+B_LAST_ENTRY = (14, 0)    # ...until 14:00 New York
+RED_FLAGS = re.compile(r"offering|priced|registered direct|private placement|warrant|reverse (stock )?split|"
+                       r"delist|bankrupt|chapter 11|going concern|at-the-market|dilut|"
+                       r"investigation|class action|halt", re.I)
+TM = os.path.join(ROOT, ".claude", "skills", "trader-timemachine", "timemachine.py")
+NEWS = os.path.join(ROOT, ".claude", "skills", "trader-news", "news.py")
+
+
+def news_check(sym):
+    """(ok, note): ok=False if a recent headline signals dilution, delisting or similar."""
+    try:
+        p = subprocess.run([sys.executable, "-I", NEWS, "--tickers", sym, "--all", "--hours", "72",
+                            "--no-sec", "--no-moves", "--dry-run", "--json"], cwd=ROOT,
+                           capture_output=True, text=True, timeout=120)
+        items = [i for i in json.loads(p.stdout).get("items", []) if sym in (i.get("touches") or [sym])]
+    except Exception:  # noqa: BLE001
+        return True, "news unavailable"
+    for i in items:
+        if RED_FLAGS.search(i.get("title", "") + " " + i.get("summary", "")[:300]):
+            return False, "red flag: " + i.get("title", "")[:110]
+    return True, (items[0].get("title", "")[:110] if items else "no news in 72h")
+
+
+def odds(sym, px):
+    """Time machine: P(target first), P(stop first), avg R, or None with a reason."""
+    t = now()
+    t = t.replace(minute=t.minute - t.minute % 5)  # the time machine wants a 5-minute bar close
+    stop, target = round(px * (1 + STOP_PCT / 100), 4), round(px * (1 + TARGET_PCT / 100), 4)
+    try:
+        p = subprocess.run([sys.executable, "-I", TM, "run", "--symbol", sym, "--entry", f"{px:.4f}",
+                            "--stop", f"{stop}", "--target", f"{target}",
+                            "--entry-time", t.strftime("%I:%M %p").lstrip("0"), "--json"],
+                           cwd=ROOT, capture_output=True, text=True, timeout=300)
+        d = json.loads(p.stdout)
+    except Exception:  # noqa: BLE001
+        return None, (p.stderr or p.stdout or "time machine failed").strip()[-150:]
+    mc = d.get("mc", {})
+    return (mc.get("p_target", 0), mc.get("p_stop", 0), mc.get("avg_R", 0)), ""
+
+
+def analyze_b(st):
+    """Scan cheap gainers until one passes news + odds, or until 14:00. Returns a pick or None."""
+    tried = set()
+    while (now().hour, now().minute) < B_LAST_ENTRY:
+        for pct0, sym, _ in cheap_gainers()[:6]:
+            if sym in tried:
+                continue
+            tried.add(sym)
+            px, pct = quote(sym)
+            if not px or not (1 <= px <= 10):
+                continue
+            ok, note = news_check(sym)
+            if not ok:
+                log(f"skip {sym} @ {px:.2f} (+{pct0:.0f}%): {note}")
+                continue
+            o, why = odds(sym, px)
+            if o is None:
+                log(f"skip {sym} @ {px:.2f} (+{pct0:.0f}%): no odds ({why})")
+                continue
+            pt, ps, r = o
+            fee_r = 2.0 / abs(STOP_PCT)  # ~2% round-trip fees, in R
+            line = (f"{sym} @ {px:.2f} (+{pct0:.0f}% today) | target first {pt:.0%}, stop first {ps:.0%}, "
+                    f"avg {r - fee_r:+.2f}R after fees | news: {note}")
+            if pt >= MIN_P_TARGET:
+                log("PASS " + line)
+                return (pct if pct is not None else pct0, sym, px)
+            log("skip " + line)
+        if (now().hour, now().minute) >= B_LAST_ENTRY:
+            break
+        time.sleep(B_SCAN_EVERY)
+    log("No candidate reached a 30% chance of hitting the target today; staying in cash.")
+    return None
+
+
 def run():
     st = load()
     if st["busted"]:
@@ -176,17 +252,16 @@ def run():
     if st["pos"] is None and st["last_day"] != today and (t.hour, t.minute) < FLAT_AT:
         picks = []
         if V == "B":
-            for pct0, s, _ in cheap_gainers()[:3]:
-                px, pct = quote(s)  # fresh quote for the fill
-                if px and 1 <= px <= 10:
-                    picks.append((pct if pct is not None else pct0, s, px))
+            pick = analyze_b(st)
+            if pick:
+                picks.append(pick)
         else:
-            for s in UNIVERSE:
-                px, pct = quote(s)
+            for s_ in UNIVERSE:
+                px, pct = quote(s_)
                 if px:
-                    picks.append((pct, s, px))
+                    picks.append((pct, s_, px))
         if not picks:
-            log("No quotes; no trade today.")
+            log("No trade today." if V == "B" else "No quotes; no trade today.")
         else:
             picks.sort(reverse=True)
             pct, sym, px = picks[0]
