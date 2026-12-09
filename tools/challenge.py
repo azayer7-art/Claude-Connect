@@ -163,7 +163,7 @@ def cheap_gainers():
     return sorted(out.values(), reverse=True)
 
 
-MIN_P_TARGET = 0.30       # B enters only if P(target before stop) >= 30%
+MIN_P_TARGET = 0.45       # B enters only if P(target before stop) >= 45% (break-even after fees)
 B_SCAN_EVERY = 15 * 60    # B re-scans every 15 minutes...
 B_LAST_ENTRY = (14, 0)    # ...until 14:00 New York
 RED_FLAGS = re.compile(r"offering|priced|registered direct|private placement|warrant|reverse (stock )?split|"
@@ -235,7 +235,7 @@ def analyze_b(st):
         if (now().hour, now().minute) >= B_LAST_ENTRY:
             break
         time.sleep(B_SCAN_EVERY)
-    log("No candidate reached a 30% chance of hitting the target today; staying in cash.")
+    log("No candidate reached a 45% chance of hitting the target today; staying in cash.")
     return None
 
 
