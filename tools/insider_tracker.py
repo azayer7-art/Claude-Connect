@@ -184,14 +184,21 @@ def scan(days=5):
         if key in done:
             continue
         q = (day.month - 1) // 3 + 1
-        idx = get(f"https://www.sec.gov/Archives/edgar/daily-index/{day.year}/QTR{q}/form.{key}.idx", ua)
+        base = f"https://www.sec.gov/Archives/edgar/daily-index/{day.year}/QTR{q}/"
+        idx = get(base + f"form.{key}.idx", ua)
+        if idx is None:  # the SEC sometimes posts only the company-sorted index for days
+            idx = get(base + f"company.{key}.idx", ua)
         if idx is None:
             print(f"{day}: no index (holiday or not yet posted)")
             if day < dt.date.today() - dt.timedelta(days=10):  # SEC sometimes posts days late
                 done.add(key)
             continue
-        files = sorted({ln.split()[-1] for ln in idx.splitlines()
-                        if ln.startswith("4 ") and ln.split()[-1].endswith(".txt")})
+        files = set()
+        for ln in idx.splitlines():
+            f = re.split(r"\s{2,}", ln.strip())
+            if len(f) >= 5 and f[-1].endswith(".txt") and "4" in (f[0], f[-4]):
+                files.add(f[-1])
+        files = sorted(files)
         new = 0
         for path in files:
             acc = path.rsplit("/", 1)[-1][:-4]
