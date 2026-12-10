@@ -8,3 +8,5 @@
 2026-12-10 10:17:37  [B] skip LAES @ 3.91 (+28% today) | target first 2%, stop first 16%, avg -0.20R after fees | news: Small-cap SEALSQ jumps 19% as Texas Instruments opens a door to quantum security
 2026-12-10 10:17:38  [B] skip ZH @ 3.23 (+11%): no odds (timemachine.py: only 7 full session(s) of ZH before 2026-12-10 in the data; the time machine needs at least 20)
 2026-12-10 10:17:40  [B] skip ANVS @ 1.89 (+11% today) | target first 12%, stop first 21%, avg +0.01R after fees | news: no news in 72h
+2026-12-10 10:17:41  [B] skip VRA @ 5.82 (+10%): no odds (timemachine.py: only 14 full session(s) of VRA before 2026-12-10 in the data; the time machine needs at least 20)
+2026-12-10 10:17:43  [B] skip ANNX @ 2.68 (+9% today) | target first 0%, stop first 4%, avg -0.32R after fees | news: no news in 72h
