@@ -40,6 +40,8 @@ ALERTS = os.path.join(ROOT, ".claude", "skills", "trader-alerts", "alerts.py")
 MIN_INSIDERS = 3
 WINDOW_DAYS = 7
 MIN_TOTAL = 100_000      # dollars bought across the cluster
+MIN_PER_INSIDER = 10_000 # average per insider: excludes company purchase plans
+                         # (e.g. 30 officers each buying $3k at one identical price)
 MIN_PRICE = 2.0
 COOLDOWN_DAYS = 30       # no repeat signal for the same company
 FEE_PCT = 0.7            # assumed round-trip cost, % of a ~$100 position
@@ -258,7 +260,7 @@ def find_clusters(buys):
             win = [x for x in recent if 0 <= (dt.date.fromisoformat(x["tx_date"]) - start).days <= WINDOW_DAYS]
             owners = {x["owner_cik"] for x in win}
             total = sum(float(x["value"]) for x in win)
-            if len(owners) >= MIN_INSIDERS and total >= MIN_TOTAL:
+            if len(owners) >= MIN_INSIDERS and total >= MIN_TOTAL and total / len(owners) >= MIN_PER_INSIDER:
                 if best is None or len(owners) > best[0]:
                     best = (len(owners), total, win)
         if not best:
