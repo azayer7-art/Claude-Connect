@@ -247,7 +247,7 @@ def analyze_b(st):
             log("skip " + line)
         if (now().hour, now().minute) >= B_LAST_ENTRY or out_of_time():
             break
-        time.sleep(B_SCAN_EVERY)
+        time.sleep(max(0, min(B_SCAN_EVERY, DEADLINE - time.time())))
     if out_of_time() and (now().hour, now().minute) < B_LAST_ENTRY:
         return None  # the next tick keeps scanning
     log("No candidate reached a 45% chance of hitting the target today; staying in cash.")
