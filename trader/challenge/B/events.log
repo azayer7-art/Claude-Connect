@@ -10,3 +10,9 @@
 2026-12-10 10:17:40  [B] skip ANVS @ 1.89 (+11% today) | target first 12%, stop first 21%, avg +0.01R after fees | news: no news in 72h
 2026-12-10 10:17:41  [B] skip VRA @ 5.82 (+10%): no odds (timemachine.py: only 14 full session(s) of VRA before 2026-12-10 in the data; the time machine needs at least 20)
 2026-12-10 10:17:43  [B] skip ANNX @ 2.68 (+9% today) | target first 0%, stop first 4%, avg -0.32R after fees | news: no news in 72h
+2026-12-11 09:49:27  [B] skip SFIX @ 3.14 (+42% today) | target first 0%, stop first 3%, avg -0.23R after fees | news: Stitch Fix (SFIX) Q1 2027 Earnings Call Transcript
+2026-12-11 09:49:28  [B] skip MEI @ 5.37 (+24% today) | target first 1%, stop first 20%, avg -0.36R after fees | news: Methode (MEI) Q2 2027 Earnings Call Transcript
+2026-12-11 09:49:29  [B] skip JBLU @ 3.42 (+7%): red flag: JetBlue Launches BlueFirst and Expands Premium First-Class Service
+2026-12-11 09:49:29  [B] skip PONY @ 3.08 (+7%): red flag: 3 Top Penny Stocks With At Least 3 Years Of Cash Runway
+2026-12-11 09:49:31  [B] skip XPEV @ 8.98 (+5% today) | target first 0%, stop first 0%, avg -0.29R after fees | news: NIO Is Guiding Q4 Revenue Down as Much as 15%. Its December 19 NIO Day Has to Sell 2027
+2026-12-11 09:49:33  [B] skip UEC @ 5.15 (+2% today) | target first 0%, stop first 2%, avg -0.32R after fees | news: Cameco Is Down 33% in a Year. AI Isn’t “a Load-Bearing Assumption,” Says Its CEO. Time to Load Up?
