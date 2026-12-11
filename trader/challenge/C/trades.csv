@@ -5,3 +5,4 @@ date,symbol,shares,entry,exit,fees,pnl,cash_after,reason
 2026-12-11,TQQQ,0.2024,46.35,46.34,0.19,-0.19,9.29,bar closed 46.35 below EMA9 46.40
 2026-12-11,TQQQ,0.1981,46.39,46.28,0.18,-0.21,9.08,bar closed 46.36 below EMA9 46.36
 2026-12-11,TQQQ,0.1931,46.52,46.49,0.18,-0.19,8.89,bar closed 46.50 below EMA9 46.53
+2026-12-11,TQQQ,0.1886,46.65,46.55,0.18,-0.19,8.69,bar closed 46.56 below EMA9 46.60
