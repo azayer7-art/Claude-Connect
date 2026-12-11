@@ -1,2 +1,3 @@
 date,symbol,shares,entry,exit,fees,pnl,cash_after,reason
 2026-12-10,MSTU,1.4777,6.7,6.03,0.19,-1.18,8.82,stop -8%
+2026-12-11,SOXL,0.2755,31.7,34.09,0.18,+0.48,9.30,end of day
