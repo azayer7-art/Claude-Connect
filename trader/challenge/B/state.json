@@ -1,0 +1,13 @@
+{
+  "cash": 10.0,
+  "start_date": "2026-12-11",
+  "pos": null,
+  "trades": 0,
+  "busted": false,
+  "last_day": null,
+  "b_tried": {
+    "2026-12-11": [
+      "SFIX"
+    ]
+  }
+}
