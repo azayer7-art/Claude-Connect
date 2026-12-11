@@ -20,7 +20,8 @@ Each trading day (run once, after about 10:00 New York):
   - fees as IBKR Tiered charges fractional orders: $0.0035/share, min $0.35,
     capped at 1% of the order value (so about 1% each way at this size)
 
-Usage:  python3 tools/challenge.py run [A|B|C|ABC]     # trade today until 15:58
+Usage:  python3 tools/challenge.py run [A|B|C|ABC] [MINUTES]  # trade until 15:58, or
+                                                     # stop after MINUTES (next run resumes)
         python3 tools/challenge.py status [A|B|C|ABC]  # one line each
 Files:  trader/challenge/<A|B|C>/state.json, trades.csv, events.log
 """
@@ -54,6 +55,11 @@ FLAT_AT = (15, 55)
 END_AT = (15, 58)
 POLL = 60
 BUST = 1.0
+DEADLINE = float("inf")   # set by `run ... MINUTES`: stop after this (the next tick resumes)
+
+
+def out_of_time():
+    return time.time() >= DEADLINE
 
 
 def now():
@@ -211,12 +217,15 @@ def odds(sym, px):
 
 def analyze_b(st):
     """Scan cheap gainers until one passes news + odds, or until 14:00. Returns a pick or None."""
-    tried = set()
-    while (now().hour, now().minute) < B_LAST_ENTRY:
+    today = now().date().isoformat()
+    tried = set(st.get("b_tried", {}).get(today, []))
+    while (now().hour, now().minute) < B_LAST_ENTRY and not out_of_time():
         for pct0, sym, _ in cheap_gainers()[:6]:
             if sym in tried:
                 continue
             tried.add(sym)
+            st["b_tried"] = {today: sorted(tried)}
+            save(st)
             px, pct = quote(sym)
             if not px or not (1 <= px <= 10):
                 continue
@@ -236,9 +245,11 @@ def analyze_b(st):
                 log("PASS " + line)
                 return (pct if pct is not None else pct0, sym, px)
             log("skip " + line)
-        if (now().hour, now().minute) >= B_LAST_ENTRY:
+        if (now().hour, now().minute) >= B_LAST_ENTRY or out_of_time():
             break
         time.sleep(B_SCAN_EVERY)
+    if out_of_time() and (now().hour, now().minute) < B_LAST_ENTRY:
+        return None  # the next tick keeps scanning
     log("No candidate reached a 45% chance of hitting the target today; staying in cash.")
     return None
 
@@ -256,7 +267,7 @@ def run():
         return
     t = now()
     today = t.date().isoformat()
-    if st["pos"] is None and st["last_day"] != today and (t.hour, t.minute) < FLAT_AT:
+    if st["pos"] is None and st["last_day"] != today and (9, 45) <= (t.hour, t.minute) < FLAT_AT:
         picks = []
         if V == "B":
             pick = analyze_b(st)
@@ -268,7 +279,12 @@ def run():
                 if px:
                     picks.append((pct, s_, px))
         if not picks:
-            log("No trade today." if V == "B" else "No quotes; no trade today.")
+            if V == "B":
+                if (now().hour, now().minute) >= B_LAST_ENTRY:
+                    st["last_day"] = today  # done scanning for today
+                    save(st)
+            else:
+                log("No quotes; no trade today.")
         else:
             picks.sort(reverse=True)
             pct, sym, px = picks[0]
@@ -298,6 +314,9 @@ def run():
         if st["pos"] is None:
             save(st)
             git_sync("sell")
+            break
+        if out_of_time():
+            save(st)
             break
         if (t.hour, t.minute) >= END_AT:
             log("Past 15:58 with a position open (no quote); holding overnight.")
@@ -362,7 +381,7 @@ def run_c(st):
     last_seen = None
     while True:
         t = now()
-        if (t.hour, t.minute) >= END_AT:
+        if (t.hour, t.minute) >= END_AT or out_of_time():
             break
         bars = bars_5m(C_SYMBOL)
         if bars and bars[-1][0] != last_seen and len(bars) >= 3:
@@ -405,7 +424,8 @@ def run_c(st):
 def run_both():
     """Run A, B and C side by side, each in its own process."""
     # separate processes keep V and state apart cleanly
-    ps = [subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), "run", v], cwd=ROOT)
+    ps = [subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), "run", v]
+                           + sys.argv[3:4], cwd=ROOT)
           for v in ("A", "B", "C")]
     for p in ps:
         p.wait()
@@ -414,6 +434,8 @@ def run_both():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     which = (sys.argv[2] if len(sys.argv) > 2 else "ABC").upper()
+    if cmd == "run" and len(sys.argv) > 3:
+        DEADLINE = time.time() + float(sys.argv[3]) * 60
     if cmd == "run" and which == "ABC":
         run_both()
     elif cmd in ("run", "status"):
