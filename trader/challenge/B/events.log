@@ -37,3 +37,5 @@
 2026-12-14 11:22:13  [B] skip PYXS @ 2.17 (+12% today) | target first 1%, stop first 3%, avg -0.09R after fees | news: no news in 72h
 2026-12-14 11:51:55  [B] skip SSTK @ 2.27 (+16% today) | target first 0%, stop first 3%, avg -0.28R after fees | news: no news in 72h
 2026-12-14 12:36:59  [B] skip ONL @ 2.50 (+12%): no odds (timemachine.py: only 5 full session(s) of ONL before 2026-12-14 in the data; the time machine needs at least 20)
+2026-12-14 13:22:03  [B] skip STDN @ 7.21 (+11% today) | target first 0%, stop first 1%, avg -0.21R after fees | news: Paymentus Holdings Heads 3 Top Growth Stocks To Watch
+2026-12-14 13:37:04  [B] skip TMCI @ 5.47 (+29%): no odds (timemachine.py: only 2 full session(s) of TMCI before 2026-12-14 in the data; the time machine needs at least 20)
