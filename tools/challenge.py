@@ -9,7 +9,9 @@ Two variants run side by side, each with its own $10:
      it a 45%+ chance of +15% before -8% and the news shows no red flags
   C  the reel "holy grail": TQQQ on 5-minute bars. Buy all-in when a bar closes
      above both VWAP and the 9-bar EMA (fresh cross); sell when a bar closes
-     below the EMA9, or at 15:55. Several round trips a day are allowed.
+     below the EMA9, or at 15:55. Since 2026-12-14: at most 2 entries a day, and
+     a re-entry only at 1%+ above the last exit (8 trades on 12-11 lost $1.50,
+     nearly all of it to fees).
 
 Paper only. No broker, no real money, no IBKR orders.
 
@@ -342,6 +344,8 @@ def status():
 C_SYMBOL = "TQQQ"
 C_FIRST_ENTRY = (9, 45)   # skip the first 15 minutes (VWAP needs a few bars)
 C_LAST_ENTRY = (15, 30)
+C_MAX_ENTRIES = 2         # per day; fees ate the account at 8 trades a day
+C_REENTRY_PCT = 1.0       # a re-entry must be at least this % above the last exit
 
 
 def bars_5m(sym):
@@ -389,10 +393,23 @@ def run_c(st):
             sig = signals(bars)
             (c0, w0, e0), (c1, w1, e1) = sig[-2], sig[-1]
             above_now, above_before = c1 > w1 and c1 > e1, c0 > w0 and c0 > e0
+            cd = st.get("c_day") or {}
+            if cd.get("date") != today:
+                cd = {"date": today, "entries": 0, "last_exit": None}
+                st["c_day"] = cd
             if st["pos"] is None and above_now and not above_before \
                     and C_FIRST_ENTRY <= (t.hour, t.minute) < C_LAST_ENTRY:
                 px, _ = quote(C_SYMBOL)
                 px = px or c1
+                if cd["entries"] >= C_MAX_ENTRIES:
+                    time.sleep(30)
+                    continue
+                if cd["last_exit"] and px < cd["last_exit"] * (1 + C_REENTRY_PCT / 100):
+                    log(f"skip re-entry @ {px:.2f}: needs {cd['last_exit'] * (1 + C_REENTRY_PCT / 100):.2f}+ "
+                        f"(1% above last exit {cd['last_exit']:.2f})")
+                    time.sleep(30)
+                    continue
+                cd["entries"] += 1
                 shares = round((st["cash"] / (px * 1.01)) - 0.00005, 4)
                 f_in = fee(shares, px)
                 cost = shares * px + f_in
@@ -407,6 +424,7 @@ def run_c(st):
             elif st["pos"] is not None and c1 < e1:
                 px, _ = quote(C_SYMBOL)
                 record(st, px or c1, f"bar closed {c1:.2f} below EMA9 {e1:.2f}")
+                cd["last_exit"] = px or c1
                 save(st)
                 git_sync("sell")
                 if st["busted"]:
