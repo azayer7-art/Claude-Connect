@@ -15,3 +15,4 @@
 2026-12-11 14:35:29  [C] BUY 0.1857 TQQQ @ 46.33 (bar closed 46.33 above VWAP 45.77 and EMA9 46.31)
 2026-12-11 14:40:05  [C] SELL TQQQ @ 46.26 (bar closed 46.24 below EMA9 46.30). P/L -0.18. Balance $8.50
 2026-12-13 23:49:03  [C] RULE CHANGE: max 2 entries a day; re-entry only 1%+ above the last exit (fees ate $1.50 on 8 trades 12-11).
+2026-12-14 10:05:09  [C] BUY 0.1767 TQQQ @ 47.65 (bar closed 47.72 above VWAP 47.14 and EMA9 47.44)
