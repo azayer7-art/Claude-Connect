@@ -48,3 +48,4 @@
 2026-12-15 09:52:10  [B] skip SKYD @ 8.09 (+5% today) | target first 0%, stop first 2%, avg -0.27R after fees | news: Why Did Skydance Stock Rise?
 2026-12-15 10:07:13  [B] skip BYND @ 8.70 (+10% today) | target first 2%, stop first 18%, avg -0.24R after fees | news: no news in 72h
 2026-12-15 10:07:14  [B] skip XXI @ 4.28 (+9% today) | target first 0%, stop first 1%, avg -0.33R after fees | news: no news in 72h
+2026-12-15 10:22:17  [B] skip KYNB @ 2.25 (+39%): no odds (timemachine.py: only 0 full session(s) of KYNB before 2026-12-15 in the data; the time machine needs at least 20)
