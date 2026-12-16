@@ -1,8 +1,16 @@
 {
-  "cash": 8.2168,
+  "cash": 0.0032,
   "start_date": "2026-12-09",
-  "pos": null,
+  "pos": {
+    "sym": "SOXL",
+    "shares": 0.2406,
+    "entry": 33.8,
+    "fee_in": 0.0813,
+    "cost": 8.21358,
+    "stop": 31.1,
+    "target": 38.87
+  },
   "trades": 4,
   "busted": false,
-  "last_day": "2026-12-15"
+  "last_day": "2026-12-16"
 }
