@@ -52,3 +52,8 @@
 2026-12-15 10:51:56  [B] skip PLAY @ 5.71 (+12% today) | target first 0%, stop first 3%, avg -0.27R after fees | news: Dave & Buster’s gets a lift from cost cuts and EBITDA beat
 2026-12-15 11:21:59  [B] skip XTND @ 2.69 (+12% today) | target first 6%, stop first 27%, avg -0.28R after fees | news: XTEND AI Robotics Added to Russell 3000® and Russell 2000® Indexes
 2026-12-15 14:07:02  [B] No candidate reached a 45% chance of hitting the target today; staying in cash.
+2026-12-16 09:52:07  [B] skip SKIL @ 3.00 (+70%): no odds (timemachine.py: only 0 full session(s) of SKIL before 2026-12-16 in the data; the time machine needs at least 20)
+2026-12-16 09:52:09  [B] skip EXK @ 7.57 (+13% today) | target first 0%, stop first 0%, avg -0.27R after fees | news: Why ETFs Could Make Sense For First Majestic Silver Fans
+2026-12-16 09:52:11  [B] skip HTZ @ 1.00 (+11% today) | target first 1%, stop first 18%, avg -0.32R after fees | news: no news in 72h
+2026-12-16 09:52:13  [B] skip FLNC @ 5.81 (+8%): red flag: Trade Officials Probe Battery Imports. Tesla’s Megapack Business Has a Big Problem
+2026-12-16 09:52:14  [B] skip KOS @ 1.41 (+6% today) | target first 0%, stop first 5%, avg -0.36R after fees | news: no news in 72h
