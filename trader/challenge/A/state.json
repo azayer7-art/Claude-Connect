@@ -1,16 +1,8 @@
 {
-  "cash": 0.0005,
+  "cash": 8.9876,
   "start_date": "2026-12-09",
-  "pos": {
-    "sym": "NVDL",
-    "shares": 0.8164,
-    "entry": 10.63,
-    "fee_in": 0.0868,
-    "cost": 8.765132000000001,
-    "stop": 9.78,
-    "target": 12.22
-  },
-  "trades": 5,
+  "pos": null,
+  "trades": 6,
   "busted": false,
   "last_day": "2026-12-17"
 }
