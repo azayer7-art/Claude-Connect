@@ -12,8 +12,10 @@
       "AESI",
       "AMPX",
       "ANVS",
+      "BBAI",
       "CABO",
       "CIFR",
+      "CWH",
       "FUBO",
       "IEP",
       "MEI",
@@ -22,7 +24,8 @@
       "PLAY",
       "PRLD",
       "PTON",
-      "SPCE"
+      "SPCE",
+      "TDUP"
     ]
   }
 }
