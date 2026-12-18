@@ -6,22 +6,9 @@
   "busted": false,
   "last_day": "2026-12-17",
   "b_tried": {
-    "2026-12-17": [
-      "ALEC",
-      "BKKT",
-      "CHPT",
-      "CIFR",
-      "DDD",
-      "GEMI",
-      "INFQ",
-      "KYTX",
-      "MEI",
-      "NVTS",
-      "OPEN",
-      "RXT",
-      "SKIL",
-      "SSTK",
-      "UNIT"
+    "2026-12-18": [
+      "ADTN",
+      "AMPX"
     ]
   }
 }
