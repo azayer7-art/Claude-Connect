@@ -7,8 +7,14 @@
   "last_day": "2026-12-18",
   "b_tried": {
     "2026-12-21": [
+      "ALM",
+      "ANGX",
+      "BYND",
       "CANG",
-      "SANA"
+      "ONDS",
+      "PETS",
+      "SANA",
+      "SKIL"
     ]
   }
 }

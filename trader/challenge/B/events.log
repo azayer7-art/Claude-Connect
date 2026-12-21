@@ -107,3 +107,10 @@
 2026-12-18 13:52:00  [B] skip LAES @ 3.29 (+13%): red flag: SEALSQ (LAES) Launches A $150 Million Offering, Is The Stock Overvalued?
 2026-12-18 14:07:00  [B] No candidate reached a 45% chance of hitting the target today; staying in cash.
 2026-12-21 09:51:57  [B] skip SANA @ 2.87 (+27%): red flag: Sana Biotechnology Announces FDA Clearance of Investigational New Drug Application for SC451, a Hypoimmune Pan
+2026-12-21 09:52:01  [B] skip CANG @ 1.59 (+12% today) | target first 16%, stop first 51%, avg -0.37R after fees | news: no news in 72h
+2026-12-21 09:52:02  [B] skip PETS @ 1.00 (+12%): no odds (timemachine.py: only 0 full session(s) of PETS before 2026-12-21 in the data; the time machine needs at least 20)
+2026-12-21 09:52:03  [B] skip ONDS @ 5.25 (+12% today) | target first 0%, stop first 4%, avg -0.32R after fees | news: Ondas Is Down 52% This Year. One Analyst Says the Stock Could Quintuple
+2026-12-21 09:52:05  [B] skip BYND @ 7.65 (+11% today) | target first 4%, stop first 23%, avg -0.23R after fees | news: Beyond Meat founder leaves CEO role, more jobs to go
+2026-12-21 09:52:06  [B] skip ALM @ 8.47 (+7% today) | target first 0%, stop first 6%, avg -0.32R after fees | news: Almonty’s Sangdong Processing Plant Achieves Continuous 24/7 Operation, Reaching Steady State as Commissioning
+2026-12-21 10:07:09  [B] skip SKIL @ 6.30 (+33%): no odds (timemachine.py: only 3 full session(s) of SKIL before 2026-12-21 in the data; the time machine needs at least 20)
+2026-12-21 10:07:11  [B] skip ANGX @ 5.14 (+10% today) | target first 0%, stop first 4%, avg -0.28R after fees | news: no news in 72h
