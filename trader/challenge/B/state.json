@@ -6,32 +6,9 @@
   "busted": false,
   "last_day": "2026-12-18",
   "b_tried": {
-    "2026-12-18": [
-      "ABSI",
-      "ADTN",
-      "AESI",
-      "AMPX",
-      "ANVS",
-      "BBAI",
-      "CABO",
-      "CCOI",
-      "CIFR",
-      "CWH",
-      "FEAM",
-      "FUBO",
-      "IEP",
-      "LAES",
-      "MEI",
-      "MPT",
-      "MX",
-      "NWCL",
-      "NXH",
-      "PLAY",
-      "PRLD",
-      "PTON",
-      "SPCE",
-      "TDUP",
-      "YSS"
+    "2026-12-21": [
+      "CANG",
+      "SANA"
     ]
   }
 }

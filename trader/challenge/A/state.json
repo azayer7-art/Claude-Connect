@@ -1,8 +1,16 @@
 {
-  "cash": 8.8625,
+  "cash": 0.0008,
   "start_date": "2026-12-09",
-  "pos": null,
+  "pos": {
+    "sym": "TSLL",
+    "shares": 0.867,
+    "entry": 10.12,
+    "fee_in": 0.0877,
+    "cost": 8.86174,
+    "stop": 9.31,
+    "target": 11.64
+  },
   "trades": 7,
   "busted": false,
-  "last_day": "2026-12-18"
+  "last_day": "2026-12-21"
 }
