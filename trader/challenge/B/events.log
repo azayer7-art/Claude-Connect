@@ -123,3 +123,5 @@
 2026-12-21 13:22:05  [B] skip XRX @ 1.01 (+34% today) | target first 0%, stop first 2%, avg -0.26R after fees | news: no news in 72h
 2026-12-21 14:06:59  [B] No candidate reached a 45% chance of hitting the target today; staying in cash.
 2026-12-22 09:52:07  [B] skip DAVA @ 1.54 (+30%): no odds (timemachine.py: only 4 full session(s) of DAVA before 2026-12-22 in the data; the time machine needs at least 20)
+2026-12-22 09:52:08  [B] skip KLXE @ 1.08 (+27%): no odds (timemachine.py: only 12 full session(s) of KLXE before 2026-12-22 in the data; the time machine needs at least 20)
+2026-12-22 09:52:10  [B] skip PEPG @ 4.98 (+14% today) | target first 1%, stop first 28%, avg -0.47R after fees | news: Cell Penetrating Peptide-PMO Conjugate Market Forecast to Grow from $18.77 Million (2026) to $34.01 Million by
