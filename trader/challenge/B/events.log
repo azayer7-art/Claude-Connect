@@ -135,3 +135,8 @@
 2026-12-22 14:06:57  [B] No candidate reached a 45% chance of hitting the target today; staying in cash.
 2026-12-23 09:52:00  [B] skip USAR @ 6.63 (+19%): red flag: Why Did USA Rare Earth (USAR) Move Today?
 2026-12-23 09:52:01  [B] skip LX @ 1.09 (+16%): no odds (timemachine.py: only 11 full session(s) of LX before 2026-12-23 in the data; the time machine needs at least 20)
+2026-12-23 09:52:03  [B] skip ALM @ 9.46 (+13% today) | target first 0%, stop first 6%, avg -0.32R after fees | news: Almonty Stock Joins Russell 2000 As Sangdong Expansion Begins
+2026-12-23 09:52:05  [B] skip TMC @ 2.32 (+12% today) | target first 0%, stop first 14%, avg -0.36R after fees | news: no news in 72h
+2026-12-23 09:52:07  [B] skip EVGO @ 1.39 (+12% today) | target first 0%, stop first 7%, avg -0.26R after fees | news: no news in 72h
+2026-12-23 09:52:09  [B] skip LAC @ 1.29 (+11% today) | target first 0%, stop first 6%, avg -0.29R after fees | news: Can Lithium Americas Capitalize on America's Lithium Opportunity?
+2026-12-23 10:07:12  [B] skip FRMI @ 2.00 (+7% today) | target first 4%, stop first 23%, avg -0.29R after fees | news: 3 Key Takeaways Investors Should Know About Fermi Stock
