@@ -54,3 +54,4 @@
 2026-12-23 10:40:11  [C] SELL TQQQ @ 52.20 (bar closed 52.25 below EMA9 52.33). P/L -0.17. Balance $7.18
 2026-12-23 10:45:16  [C] skip re-entry @ 52.42: needs 52.72+ (1% above last exit 52.20)
 2026-12-23 11:05:08  [C] skip re-entry @ 52.37: needs 52.72+ (1% above last exit 52.20)
+2026-12-23 14:30:24  [C] BUY 0.1338 TQQQ @ 53.15 (bar closed 53.14 above VWAP 52.32 and EMA9 53.12)

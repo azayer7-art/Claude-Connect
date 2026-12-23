@@ -146,3 +146,4 @@
 2026-12-23 11:07:01  [B] skip DAVA @ 1.72 (+8%): no odds (timemachine.py: only 4 full session(s) of DAVA before 2026-12-23 in the data; the time machine needs at least 20)
 2026-12-23 11:22:03  [B] skip DBI @ 4.18 (+11% today) | target first 0%, stop first 4%, avg -0.43R after fees | news: no news in 72h
 2026-12-23 12:52:07  [B] skip NWCL @ 3.20 (+20%): no odds (timemachine.py: only 13 full session(s) of NWCL before 2026-12-23 in the data; the time machine needs at least 20)
+2026-12-23 14:06:57  [B] No candidate reached a 45% chance of hitting the target today; staying in cash.
