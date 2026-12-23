@@ -133,3 +133,5 @@
 2026-12-22 10:51:55  [B] skip BKKT @ 2.16 (+14% today) | target first 0%, stop first 10%, avg -0.39R after fees | news: no news in 72h
 2026-12-22 11:51:59  [B] skip SKIL @ 6.59 (+25%): no odds (timemachine.py: only 3 full session(s) of SKIL before 2026-12-22 in the data; the time machine needs at least 20)
 2026-12-22 14:06:57  [B] No candidate reached a 45% chance of hitting the target today; staying in cash.
+2026-12-23 09:52:00  [B] skip USAR @ 6.63 (+19%): red flag: Why Did USA Rare Earth (USAR) Move Today?
+2026-12-23 09:52:01  [B] skip LX @ 1.09 (+16%): no odds (timemachine.py: only 11 full session(s) of LX before 2026-12-23 in the data; the time machine needs at least 20)
