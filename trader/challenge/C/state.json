@@ -1,21 +1,13 @@
 {
-  "cash": 0.0031,
+  "cash": 7.1832,
   "start_date": "2026-12-11",
-  "pos": {
-    "sym": "TQQQ",
-    "shares": 0.139,
-    "entry": 52.41,
-    "fee_in": 0.0728,
-    "cost": 7.3577900000000005,
-    "stop": 0,
-    "target": 1000000000.0
-  },
-  "trades": 16,
+  "pos": null,
+  "trades": 17,
   "busted": false,
   "last_day": "2026-12-23",
   "c_day": {
     "date": "2026-12-23",
     "entries": 1,
-    "last_exit": null
+    "last_exit": 52.2
   }
 }
