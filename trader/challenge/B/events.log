@@ -149,3 +149,7 @@
 2026-12-23 14:06:57  [B] No candidate reached a 45% chance of hitting the target today; staying in cash.
 2026-12-24 09:52:09  [B] skip RGP @ 2.70 (+34%): no odds (timemachine.py: only 2 full session(s) of RGP before 2026-12-24 in the data; the time machine needs at least 20)
 2026-12-24 09:52:10  [B] skip XRX @ 1.41 (+21% today) | target first 3%, stop first 22%, avg -0.30R after fees | news: Xerox Stock Is Up 127% in 4 Days as AI Hackers Make Paper Cool Again
+2026-12-24 10:07:13  [B] skip BKKT @ 2.36 (+15% today) | target first 0%, stop first 8%, avg -0.43R after fees | news: no news in 72h
+2026-12-24 10:07:15  [B] skip ENVX @ 1.28 (+8% today) | target first 1%, stop first 8%, avg -0.23R after fees | news: no news in 72h
+2026-12-24 10:07:16  [B] skip GEMI @ 1.29 (+6% today) | target first 0%, stop first 6%, avg -0.28R after fees | news: KEEL, CIFR, CORZ, GEMI, CLSK, RIOT — Keefe Bruyette Turns Cautious On Crypto Stocks, Slashes Price Targets As 
+2026-12-24 10:07:17  [B] skip INFQ @ 9.54 (+5% today) | target first 0%, stop first 1%, avg -0.28R after fees | news: Hewlett Packard Enterprise (HPE) Up 20.8% Since Last Earnings Report: Can It Continue?
