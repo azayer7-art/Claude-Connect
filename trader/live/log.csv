@@ -19,3 +19,6 @@ date,time,symbol,side,qty,price,instruction_id
 2026-12-28,,VXUS,BUY-PLACED,1,78.65 limit (user entered manually; IBKR connector down),
 2026-12-28,,IBIT,BLOCKED,1,needs Complex/Leveraged ETP permission; requested 12-28,
 2026-12-28,07:35,IBIT,BUY-DRAFT,1,27.75 limit DAY (pending Complex ETP permission),100
+2026-12-28,09:30,SPYM,BUY-FILLED,2,86.83 (avg incl. fees; position 9 @ avg 85.6676),
+2026-12-28,09:30,VXUS,BUY-FILLED,1,78.05 (incl. fees; position 4 @ avg 79.0964),
+2026-12-28,,IBIT,BUY-REJECTED,1,no Complex ETP permission yet; cash 31.48 held,100
