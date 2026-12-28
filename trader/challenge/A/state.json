@@ -1,8 +1,16 @@
 {
-  "cash": 9.8841,
+  "cash": 0.0037,
   "start_date": "2026-12-09",
-  "pos": null,
+  "pos": {
+    "sym": "TNA",
+    "shares": 0.1994,
+    "entry": 49.06,
+    "fee_in": 0.0978,
+    "cost": 9.880364,
+    "stop": 45.14,
+    "target": 56.42
+  },
   "trades": 11,
   "busted": false,
-  "last_day": "2026-12-24"
+  "last_day": "2026-12-28"
 }
