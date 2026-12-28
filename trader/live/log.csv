@@ -18,3 +18,4 @@ date,time,symbol,side,qty,price,instruction_id
 2026-12-28,,SPYM,BUY-PLACED,2,86.75 limit (user entered manually; IBKR connector down),
 2026-12-28,,VXUS,BUY-PLACED,1,78.65 limit (user entered manually; IBKR connector down),
 2026-12-28,,IBIT,BLOCKED,1,needs Complex/Leveraged ETP permission; requested 12-28,
+2026-12-28,07:35,IBIT,BUY-DRAFT,1,27.75 limit DAY (pending Complex ETP permission),100
