@@ -187,3 +187,4 @@
 2026-12-29 11:07:02  [B] skip NFE @ 6.77 (+22%): no odds (timemachine.py: only 1 full session(s) of NFE before 2026-12-29 in the data; the time machine needs at least 20)
 2026-12-29 11:22:03  [B] skip CMTG @ 1.56 (+9%): no odds (timemachine.py: only 19 full session(s) of CMTG before 2026-12-29 in the data; the time machine needs at least 20)
 2026-12-29 11:22:04  [B] skip DNA @ 7.19 (+7% today) | target first 0%, stop first 3%, avg -0.28R after fees | news: no news in 72h
+2026-12-29 12:21:57  [B] skip UP @ 1.75 (+20%): no odds (timemachine.py: the entry is not in the data: no complete 12:15 bar (closing 12:20 PM) on 2026-12-29 for UP (the data stops at the 12:10 bar))
