@@ -184,3 +184,6 @@
 2026-12-29 10:22:21  [B] skip RXRX @ 3.04 (+7% today) | target first 0%, stop first 4%, avg -0.26R after fees | news: Recursion Pharmaceuticals (RXRX) Stock Still Looks Pricey After Early AI Drug Results
 2026-12-29 10:37:22  [B] skip NLST @ 6.71 (+7%): red flag: Netlist (NLST) Stock Looks Fully Priced As Earnings Face A Durability Test
 2026-12-29 10:52:00  [B] skip GTM @ 2.47 (+6% today) | target first 0%, stop first 1%, avg -0.31R after fees | news: no news in 72h
+2026-12-29 11:07:02  [B] skip NFE @ 6.77 (+22%): no odds (timemachine.py: only 1 full session(s) of NFE before 2026-12-29 in the data; the time machine needs at least 20)
+2026-12-29 11:22:03  [B] skip CMTG @ 1.56 (+9%): no odds (timemachine.py: only 19 full session(s) of CMTG before 2026-12-29 in the data; the time machine needs at least 20)
+2026-12-29 11:22:04  [B] skip DNA @ 7.19 (+7% today) | target first 0%, stop first 3%, avg -0.28R after fees | news: no news in 72h
