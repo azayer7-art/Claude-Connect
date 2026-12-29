@@ -1,8 +1,16 @@
 {
-  "cash": 9.6255,
+  "cash": 0.0199,
   "start_date": "2026-12-09",
-  "pos": null,
+  "pos": {
+    "sym": "LABU",
+    "shares": 0.0417,
+    "entry": 228.07,
+    "fee_in": 0.0951,
+    "cost": 9.605619,
+    "stop": 209.82,
+    "target": 262.28
+  },
   "trades": 12,
   "busted": false,
-  "last_day": "2026-12-28"
+  "last_day": "2026-12-29"
 }
