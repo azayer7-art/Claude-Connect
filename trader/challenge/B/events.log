@@ -176,3 +176,6 @@
 2026-12-29 09:52:09  [B] skip GEMI @ 1.71 (+28% today) | target first 1%, stop first 16%, avg -0.34R after fees | news: Winklevoss Twins Buy More Gemini Stock — Far Below Their May Investment Price
 2026-12-29 09:52:10  [B] skip RFL @ 1.34 (+21%): no odds (timemachine.py: only 1 full session(s) of RFL before 2026-12-29 in the data; the time machine needs at least 20)
 2026-12-29 09:52:11  [B] skip USAR @ 7.64 (+11%): red flag: USA Rare Earth Stock Jumps 20% in a Week and Is Still 80% Below Its June High
+2026-12-29 09:52:12  [B] skip UAMY @ 3.46 (+11% today) | target first 1%, stop first 12%, avg -0.33R after fees | news: Lower Antimony Prices and Delayed Deliveries Weighed on United States Antimony (UAMY)
+2026-12-29 09:52:14  [B] skip QBTS @ 9.34 (+7% today) | target first 0%, stop first 6%, avg -0.32R after fees | news: IonQ Climbs 7% as S&P Adds the Quantum Stock to the MidCap 400. After a 29% Slide This Year, Here’s What Force
+2026-12-29 09:52:14  [B] skip RDW @ 6.53 (+6%): red flag: Redwire Exec Discusses Company’s Latest Offering to the Smithsonian
