@@ -8,9 +8,11 @@
   "b_tried": {
     "2026-12-30": [
       "GCTS",
+      "NABL",
       "NLST",
       "PURR",
-      "SNAP"
+      "SNAP",
+      "ULCC"
     ]
   }
 }
