@@ -196,3 +196,4 @@
 2026-12-30 10:22:09  [B] skip NLST @ 6.72 (+3%): red flag: Netlist (NLST) Stock Looks Fully Priced As Earnings Face A Durability Test
 2026-12-30 11:21:56  [B] skip NABL @ 5.56 (+7% today) | target first 0%, stop first 0%, avg -0.26R after fees | news: no news in 72h
 2026-12-30 11:21:58  [B] skip ULCC @ 8.55 (+5% today) | target first 0%, stop first 0%, avg -0.26R after fees | news: no news in 72h
+2026-12-30 11:51:55  [B] skip NWCL @ 4.33 (+19%): no odds (timemachine.py: only 14 full session(s) of NWCL before 2026-12-30 in the data; the time machine needs at least 20)
