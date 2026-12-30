@@ -198,3 +198,5 @@
 2026-12-30 11:21:58  [B] skip ULCC @ 8.55 (+5% today) | target first 0%, stop first 0%, avg -0.26R after fees | news: no news in 72h
 2026-12-30 11:51:55  [B] skip NWCL @ 4.33 (+19%): no odds (timemachine.py: only 14 full session(s) of NWCL before 2026-12-30 in the data; the time machine needs at least 20)
 2026-12-30 12:36:58  [B] skip MPT @ 2.11 (+5% today) | target first 0%, stop first 1%, avg -0.26R after fees | news: MPT Declares Quarterly Dividend
+2026-12-30 13:21:58  [B] skip CDXS @ 1.26 (+7% today) | target first 0%, stop first 3%, avg -0.37R after fees | news: no news in 72h
+2026-12-30 13:37:00  [B] skip AIV @ 1.29 (+6% today) | target first 0%, stop first 0%, avg -0.30R after fees | news: Wall Street Futures Decline Premarket Monday as US Strike on Cuba Fuels Geopolitical Tensions
