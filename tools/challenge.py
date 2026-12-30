@@ -278,15 +278,17 @@ def run():
         else:
             for s_ in UNIVERSE:
                 px, pct = quote(s_)
-                if px:
+                if px and pct is not None and pct > 0:  # only buy a mover that is actually up today
                     picks.append((pct, s_, px))
         if not picks:
             if V == "B":
                 if (now().hour, now().minute) >= B_LAST_ENTRY:
                     st["last_day"] = today  # done scanning for today
                     save(st)
-            else:
-                log("No quotes; no trade today.")
+            elif st.get("wait_logged") != today:
+                log("No leveraged ETF is up today yet; waiting.")
+                st["wait_logged"] = today
+                save(st)
         else:
             picks.sort(reverse=True)
             pct, sym, px = picks[0]
@@ -440,11 +442,12 @@ def run_c(st):
 
 
 def run_both():
-    """Run A, B and C side by side, each in its own process."""
+    """Run the active variants side by side, each in its own process.
+    C was stopped on 2026-12-30 (fees beat its small moves; 9 losses in a row); its state is kept frozen."""
     # separate processes keep V and state apart cleanly
     ps = [subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), "run", v]
                            + sys.argv[3:4], cwd=ROOT)
-          for v in ("A", "B", "C")]
+          for v in ("A", "B")]
     for p in ps:
         p.wait()
 
