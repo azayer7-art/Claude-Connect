@@ -6,23 +6,9 @@
   "busted": false,
   "last_day": "2026-12-29",
   "b_tried": {
-    "2026-12-29": [
-      "CMTG",
-      "DDD",
-      "DNA",
+    "2026-12-30": [
       "GCTS",
-      "GEMI",
-      "GTM",
-      "MITT",
-      "NFE",
-      "NLST",
-      "QBTS",
-      "RDW",
-      "RFL",
-      "RXRX",
-      "UAMY",
-      "UP",
-      "USAR"
+      "SNAP"
     ]
   }
 }
