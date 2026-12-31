@@ -210,3 +210,6 @@
 2026-12-31 10:07:18  [B] skip GEMI @ 1.70 (+7% today) | target first 1%, stop first 17%, avg -0.36R after fees | news: 3 US Exchange Stocks In Focus After Perpetual Futures Crackdown
 2026-12-31 10:07:20  [B] skip KC @ 6.74 (+7% today) | target first 0%, stop first 0%, avg -0.32R after fees | news: no news in 72h
 2026-12-31 10:07:22  [B] skip EXK @ 8.29 (+5% today) | target first 0%, stop first 0%, avg -0.27R after fees | news: Endeavour Silver Is Down 47% From Its January High. What Will It Take to Get Back to $15?
+2026-12-31 11:07:08  [B] skip HUN @ 8.07 (+6% today) | target first 0%, stop first 0%, avg -0.27R after fees | news: no news in 72h
+2026-12-31 11:37:11  [B] skip SQNS @ 2.30 (+16%): no odds (timemachine.py: only 0 full session(s) of SQNS before 2026-12-31 in the data; the time machine needs at least 20)
+2026-12-31 11:37:13  [B] skip XXI @ 4.49 (+9% today) | target first 0%, stop first 0%, avg -0.25R after fees | news: no news in 72h
