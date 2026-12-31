@@ -1,16 +1,8 @@
 {
-  "cash": 0.0002,
+  "cash": 7.6989,
   "start_date": "2026-12-09",
-  "pos": {
-    "sym": "MSTU",
-    "shares": 1.5013,
-    "entry": 5.64,
-    "fee_in": 0.0847,
-    "cost": 8.552032,
-    "stop": 5.19,
-    "target": 6.49
-  },
-  "trades": 14,
+  "pos": null,
+  "trades": 15,
   "busted": false,
   "last_day": "2026-12-31"
 }
