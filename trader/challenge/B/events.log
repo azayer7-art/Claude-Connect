@@ -213,3 +213,4 @@
 2026-12-31 11:07:08  [B] skip HUN @ 8.07 (+6% today) | target first 0%, stop first 0%, avg -0.27R after fees | news: no news in 72h
 2026-12-31 11:37:11  [B] skip SQNS @ 2.30 (+16%): no odds (timemachine.py: only 0 full session(s) of SQNS before 2026-12-31 in the data; the time machine needs at least 20)
 2026-12-31 11:37:13  [B] skip XXI @ 4.49 (+9% today) | target first 0%, stop first 0%, avg -0.25R after fees | news: no news in 72h
+2026-12-31 12:22:08  [B] skip LZM @ 3.92 (+6%): no odds (timemachine.py: only 14 full session(s) of LZM before 2026-12-31 in the data; the time machine needs at least 20)
